@@ -127,28 +127,20 @@ async function injectRecoveryTab(sheet, html) {
     tab.classList.add("tab", "enhanced-recovery-tab");
     tab.dataset.tab = TAB_ID;
     tab.dataset.group = group;
-    tab.style.display = "none";
     contentParent.appendChild(tab);
   }
 
+  // Sekme değişimi sayfanın kendi changeTab'ı üzerinden yapılır: sayfa etkin sekmeyi bilmezse
+  // (tabGroups eski sekmede kalırsa) o sekmeye geri dönüşte hiçbir şey göstermez, ekran boş kalır.
   const activateRecoveryTab = async () => {
-    nav.querySelectorAll("[data-tab]").forEach(btn => {
-      btn.classList.remove("active");
-      btn.setAttribute("aria-selected", "false");
-    });
-
-    contentParent.querySelectorAll(":scope > .tab").forEach(otherTab => {
-      if (otherTab === tab) return;
-      otherTab.classList.remove("active");
-      otherTab.style.display = "none";
-    });
-
-    button.classList.add("active");
-    button.setAttribute("aria-selected", "true");
-
-    tab.classList.add("active");
-    tab.style.display = "block";
-
+    try {
+      sheet.changeTab(TAB_ID, group, { updatePosition: false, force: true });
+    } catch (error) {
+      console.warn("vaelora-house-rules | changeTab failed, switching manually", error);
+      nav.querySelectorAll(`[data-group="${group}"][data-tab]`).forEach(btn => btn.classList.toggle("active", btn === button));
+      contentParent.querySelectorAll(`:scope > .tab[data-group="${group}"]`).forEach(section => section.classList.toggle("active", section === tab));
+      if (sheet.tabGroups) sheet.tabGroups[group] = TAB_ID;
+    }
     rememberRecoveryTab(actor, true);
     await renderRecoveryTab(sheet, actor, tab);
   };
@@ -163,22 +155,8 @@ async function injectRecoveryTab(sheet, html) {
     if (otherButton.dataset.enhancedRecoveryCloseBound === "true") return;
     otherButton.dataset.enhancedRecoveryCloseBound = "true";
 
-    otherButton.addEventListener("click", () => {
-      rememberRecoveryTab(actor, false);
-
-      button.classList.remove("active");
-      button.setAttribute("aria-selected", "false");
-      tab.classList.remove("active");
-      tab.style.display = "none";
-
-      setTimeout(() => {
-        const activeTabId = otherButton.dataset.tab;
-        const activeTab =
-          contentParent.querySelector(`:scope > .tab[data-tab="${activeTabId}"]`) ||
-          contentParent.querySelector(`.tab[data-tab="${activeTabId}"]`);
-        if (activeTab) activeTab.style.display = "";
-      }, 0);
-    });
+    // Diğer sekmeye geçişi sayfa kendisi yapar; burada yalnızca Recovery sekmesi unutulur.
+    otherButton.addEventListener("click", () => rememberRecoveryTab(actor, false));
   });
 
   await renderRecoveryTab(sheet, actor, tab);

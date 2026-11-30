@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Recovery sekmesinden başka sekmeye geçip geri dönünce karakter sayfası boş kalıyordu; sekme artık sayfanın kendi sekme değişimiyle açılıyor.
+
 ## 1.1.1
 
 - Foundry v14 ve D&D5e 6 desteği: Söz Ağızdan Bir Kere Çıkar artık D&D5e 6.x sürümünde de zar otomasyonunu açıyor (önce yalnızca 5.x).
