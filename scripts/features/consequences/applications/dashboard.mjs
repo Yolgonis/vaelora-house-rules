@@ -57,13 +57,17 @@ export class PenaltyDashboard extends HandlebarsApplicationMixin(ApplicationV2) 
       const state = getPenaltyState(actor);
       const pending = state.pendingIncident
         ? state.incidentHistory.find(incident => incident.id === state.pendingIncident) : null;
+      const owner = getActorOwners(actor).join(", ") || game.i18n.localize("SABKC.Common.NoOwner");
       return {
         id: actor.id,
         name: actor.name,
         img: actor.img,
-        owner: getActorOwners(actor).join(", ") || game.i18n.localize("SABKC.Common.NoOwner"),
+        owner,
+        // Karakter adı oyuncu adıyla aynıysa ikinci satır tekrar olur, gösterilmez.
+        showOwner: owner !== actor.name,
         state,
         hasPenalty: state.disadvantageCharges > 0,
+        hasPending: Boolean(pending),
         pendingLabel: pending
           ? (pending.roleResult || game.i18n.localize("SABKC.Dashboard.PendingIncident"))
           : game.i18n.localize("SABKC.Common.None")

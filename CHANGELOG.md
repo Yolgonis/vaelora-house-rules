@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- Kesinti Cezası paneli tek satırlı tabloya çevrildi: sayaçlar düz rakam (sıfırlar soluk), oyuncu adı karakter adıyla aynıysa tekrarlanmıyor, satırda İhlal düğmesi ve küçük simge düğmeleri; "+ + İhlal" çift artısı düzeltildi; sekmeler sade çizgi.
+
 ## 1.1.2
 
 - Recovery sekmesinden başka sekmeye geçip geri dönünce karakter sayfası boş kalıyordu; sekme artık sayfanın kendi sekme değişimiyle açılıyor.
