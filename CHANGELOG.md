@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Yeni kural: Çift kaynak girdilerini gizle. Satın alınmış kitaplarda karşılığı olan aynı ad, tür ve kaynaklı kopyalar (CPR, midi-qol örnekleri, SRD) Compendium Browser'da gizlenir (canlı dünyada 280 girdi). Aynı kitabın farklı yazılışları (Tasha’s, EFotA, FRHoF, RtHW, MoDr, AU, "Grim Hollow: Player's Guide") Source filtresinde tek satırda görünür. Hiçbir paket değiştirilmez.
+
 ## 1.1.3
 
 - Kesinti Cezası paneli tek satırlı tabloya çevrildi: sayaçlar düz rakam (sıfırlar soluk), oyuncu adı karakter adıyla aynıysa tekrarlanmıyor, satırda İhlal düğmesi ve küçük simge düğmeleri; "+ + İhlal" çift artısı düzeltildi; sekmeler sade çizgi.

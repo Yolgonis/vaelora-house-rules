@@ -16,6 +16,10 @@
       "Consequences": {
         "Name": "Söz Ağızdan Bir Kere Çıkar (Consequences)",
         "Hint": "Violations, the retraction d100 table and persistent Interruption Penalty charges. Managed from the GM dashboard in the token controls."
+      },
+      "DuplicateSources": {
+        "Name": "Hide duplicate source entries",
+        "Hint": "When an owned book (PHB, DMG, MM, Tasha's, Grim Hollow, etc.) has an entry, copies with the same name, type and source book from other modules (e.g. CPR automation copies) are hidden from the Compendium Browser. Nothing is deleted."
       }
     },
     "SpellLock": {

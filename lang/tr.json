@@ -16,6 +16,10 @@
       "Consequences": {
         "Name": "Söz Ağızdan Bir Kere Çıkar (Consequences)",
         "Hint": "İhlaller, geri alma d100 tablosu ve kalıcı Kesinti Cezası yükleri. Token kontrollerindeki GM panelinden yönetilir."
+      },
+      "DuplicateSources": {
+        "Name": "Çift kaynak girdilerini gizle",
+        "Hint": "Satın alınmış kitaplarda (PHB, DMG, MM, Tasha's, Grim Hollow vb.) aynı ad, tür ve kaynakla bulunan girdilerin başka modüllerdeki kopyalarını (ör. CPR otomasyon kopyaları) Compendium Browser'da gizler. Hiçbir şey silinmez."
       }
     },
     "SpellLock": {
