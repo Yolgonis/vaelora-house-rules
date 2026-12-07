@@ -7,13 +7,15 @@ import * as spellLock from "./features/spell-lock.mjs";
 import * as recovery from "./features/recovery.mjs";
 import * as consequences from "./features/consequences/main.mjs";
 import * as duplicateSources from "./features/duplicate-sources.mjs";
+import * as midiOffScene from "./features/midi-off-scene.mjs";
 
 const FEATURES = [
   { module: electrum, label: "Electrum" },
   { module: spellLock, label: "SpellLock" },
   { module: recovery, label: "Recovery" },
   { module: consequences, label: "Consequences" },
-  { module: duplicateSources, label: "DuplicateSources" }
+  { module: duplicateSources, label: "DuplicateSources" },
+  { module: midiOffScene, label: "MidiOffScene" }
 ];
 
 const enabledKey = feature => `feature.${feature.module.ID}`;

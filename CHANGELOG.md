@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Yeni kural: midi-qol: başka sahnedeki token'ı sorma. GM bir karakteri kullanırken token'ı baktığı sahnede değilse midi-qol'un "Token on another scene" penceresi çıkmaz; kullanım "Use it anyway" seçilmiş gibi baktığınız sahnede sürer. Yalnızca bu pencere yanıtlanır (başlığı ve "use" düğmesiyle tanınır); tepki penceresi ve diğer pencereler değişmez, midi-qol dosyalarına dokunulmaz. Ayarlardan kapatılınca midi-qol'un özgün davranışı geri gelir.
+
 ## 1.2.1
 
 - Çift kaynak girdileri artık dünya açılırken değil, Compendium Browser ilk kez açıldığında toplanır; tarayıcıyı açmayan istemciler paketleri indekslemez. `api.hiddenDuplicates()` artık Promise döndürür.
