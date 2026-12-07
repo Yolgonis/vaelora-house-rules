@@ -100,8 +100,7 @@ export async function ready() {
   initializeChatManager(onChatAction);
 
   Hooks.on("updateActor", (actor, changes) => {
-    const flattened = Object.keys(foundry.utils.flattenObject(changes));
-    if ( flattened.some(key => key.startsWith(`flags.${MODULE_ID}.`)) ) rerenderDashboard();
+    if ( foundry.utils.hasProperty(changes, `flags.${MODULE_ID}`) ) rerenderDashboard();
   });
 
   if ( game.user.isGM ) {

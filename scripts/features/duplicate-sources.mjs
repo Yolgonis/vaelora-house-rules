@@ -105,21 +105,37 @@ export function register() {
   }
   const original = Browser.fetch;
   Browser.fetch = async function(...args) {
-    const results = await original.apply(this, args);
+    const [results] = await Promise.all([original.apply(this, args), loadHidden()]);
     if (!hidden.size || !Array.isArray(results)) return results;
     return results.filter(r => !hidden.has(r?.uuid));
   };
 }
 
+let loading = null;
+
+/**
+ * Index the packs and pick the duplicates, once per session. Runs when the Compendium Browser first
+ * fetches, so clients that never open it don't index every pack while the world loads.
+ */
+function loadHidden() {
+  loading ??= (async () => {
+    const found = findDuplicates(await collectEntries());
+    hidden.clear();
+    for (const uuid of found) hidden.add(uuid);
+    console.log(`Vaelora House Rules | ${hidden.size} duplicate compendium entries hidden from the Compendium Browser.`);
+  })().catch(err => {
+    loading = null;
+    console.warn("Vaelora House Rules | duplicate compendium entries could not be collected", err);
+  });
+  return loading;
+}
+
 export async function ready() {
   registerAliasLabels();
-  const found = findDuplicates(await collectEntries());
-  hidden.clear();
-  for (const uuid of found) hidden.add(uuid);
-  console.log(`Vaelora House Rules | ${hidden.size} duplicate compendium entries hidden from the Compendium Browser.`);
 }
 
 /** For the console: `game.modules.get("vaelora-house-rules").api.hiddenDuplicates()` */
-export function hiddenDuplicates() {
+export async function hiddenDuplicates() {
+  await loadHidden();
   return [...hidden];
 }

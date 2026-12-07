@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Çift kaynak girdileri artık dünya açılırken değil, Compendium Browser ilk kez açıldığında toplanır; tarayıcıyı açmayan istemciler paketleri indekslemez. `api.hiddenDuplicates()` artık Promise döndürür.
+- Kesinti Cezası paneli, aktör güncellemelerinde yalnızca modülün kendi kayıtları değiştiğinde yenilenir.
+
 ## 1.2.0
 
 - Yeni kural: Çift kaynak girdilerini gizle. Satın alınmış kitaplarda karşılığı olan aynı ad, tür ve kaynaklı kopyalar (CPR, midi-qol örnekleri, SRD) Compendium Browser'da gizlenir (canlı dünyada 280 girdi). Aynı kitabın farklı yazılışları (Tasha’s, EFotA, FRHoF, RtHW, MoDr, AU, "Grim Hollow: Player's Guide") Source filtresinde tek satırda görünür. Hiçbir paket değiştirilmez.
