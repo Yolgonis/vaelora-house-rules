@@ -24,6 +24,10 @@
       "MidiOffScene": {
         "Name": "midi-qol: başka sahnedeki token'ı sorma",
         "Hint": "GM bir karakteri kullanırken token'ı baktığı sahnede değilse midi-qol'un \"Token on another scene\" penceresi çıkmaz; kullanım baktığınız sahnede, \"Use it anyway\" seçilmiş gibi sürer (hasar, kurtarma atışı ve efektler işler; menzil, örtü, tepki ve animasyon o token için çalışmaz). midi-qol dosyalarına dokunmaz."
+      },
+      "FaithOnly": {
+        "Name": "Faith skill'i",
+        "Hint": "Skill listesine Faith'i (WIS) ekler: tanrıyla ya da öte dünyayla bağ kurma atışı. Ariadne's SRD'nin Faith skill'idir; Ariadne'nin \"Skills\" ayarı açıksa öteki ikisini (Mettle, Perseverance) listeden çıkarır. Ariadne'nin dosyalarına ve ayarlarına dokunmaz."
       }
     },
     "SpellLock": {

@@ -8,6 +8,7 @@ import * as recovery from "./features/recovery.mjs";
 import * as consequences from "./features/consequences/main.mjs";
 import * as duplicateSources from "./features/duplicate-sources.mjs";
 import * as midiOffScene from "./features/midi-off-scene.mjs";
+import * as faithOnly from "./features/faith-only.mjs";
 
 const FEATURES = [
   { module: electrum, label: "Electrum" },
@@ -15,7 +16,8 @@ const FEATURES = [
   { module: recovery, label: "Recovery" },
   { module: consequences, label: "Consequences" },
   { module: duplicateSources, label: "DuplicateSources" },
-  { module: midiOffScene, label: "MidiOffScene" }
+  { module: midiOffScene, label: "MidiOffScene" },
+  { module: faithOnly, label: "FaithOnly" }
 ];
 
 const enabledKey = feature => `feature.${feature.module.ID}`;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- Yeni kural: Faith skill'i. Skill listesine Faith (WIS) eklenir; Ariadne's SRD'nin Faith skill'idir ve aynı anahtarı ("fat") kullanır, karakterlerdeki mevcut yetkinlikler korunur. Ariadne'nin "Skills" ayarı açıksa Mettle ve Perseverance listeden çıkarılır; kapalıysa Faith yine eklenir. Ariadne'nin dosyalarına ve ayarlarına dokunulmaz.
+
 ## 1.3.0
 
 - Yeni kural: midi-qol: başka sahnedeki token'ı sorma. GM bir karakteri kullanırken token'ı baktığı sahnede değilse midi-qol'un "Token on another scene" penceresi çıkmaz; kullanım "Use it anyway" seçilmiş gibi baktığınız sahnede sürer. Yalnızca bu pencere yanıtlanır (başlığı ve "use" düğmesiyle tanınır); tepki penceresi ve diğer pencereler değişmez, midi-qol dosyalarına dokunulmaz. Ayarlardan kapatılınca midi-qol'un özgün davranışı geri gelir.

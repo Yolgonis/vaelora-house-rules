@@ -24,6 +24,10 @@
       "MidiOffScene": {
         "Name": "midi-qol: don't ask about tokens on another scene",
         "Hint": "When the GM uses an actor whose token is not on the viewed scene, midi-qol's \"Token on another scene\" prompt is skipped and the use goes ahead as with \"Use it anyway\" (damage, saves and effects apply; range, cover, reactions and animations don't work for that token). midi-qol's files are untouched."
+      },
+      "FaithOnly": {
+        "Name": "Faith skill",
+        "Hint": "Adds Faith (WIS) to the skill list: a check to connect with a deity or the otherworldly. It is the Faith skill of Ariadne's SRD; if Ariadne's \"Skills\" setting is on, its other two skills (Mettle, Perseverance) are removed. Ariadne's files and settings are untouched."
       }
     },
     "SpellLock": {
